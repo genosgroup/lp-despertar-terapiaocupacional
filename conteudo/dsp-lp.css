@@ -305,6 +305,9 @@
   .dsp-lp-topo__texto>.dsp-lp-subtitulo{order:6}
   .dsp-lp-topo__texto>.dsp-lp-lead{order:7;margin-bottom:36px}
   .dsp-lp-topo .dsp-lp-foto img{aspect-ratio:16/9}
+  /* Foto em retrato com duas pessoas (TO): quadro mais alto e ondas mais finas, para nao cortar as cabecas */
+  .dsp-lp-topo .dsp-lp-foto--alta img{aspect-ratio:6/5}
+  .dsp-lp-topo .dsp-lp-foto--alta::before,.dsp-lp-topo .dsp-lp-foto--alta .dsp-lp-foto__onda{height:30px}
   .dsp-lp-topo .dsp-lp-foto__onda{color:var(--dsp-branco)}
   .dsp-lp-topo .dsp-lp-foto::before{content:"";position:absolute;left:0;right:0;top:-1px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 26C200 54 420 52 640 30S1020 2 1200 34V0H0Z' fill='%23FFFBFA'/%3E%3Cpath d='M0 26C200 54 420 52 640 30S1020 2 1200 34' fill='none' stroke='%230DB7B1' stroke-width='4'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;z-index:1;pointer-events:none}
 }
