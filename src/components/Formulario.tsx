@@ -30,18 +30,16 @@ const CAMPO_DO_NAME: Record<string, Campo> = {
 
 type Estado = "form" | "enviando" | "ok" | "falha";
 
-/** O que vai na nota do card quando a pessoa chega ao formulario sem clicar num botao com data-interesse. */
-const INTERESSE_PADRAO = "Agendar atendimento";
-
 /**
  * O formulario de agendamento ("Agende seu atendimento"), com a mesma marcacao da previa
  * aprovada. No WordPress ele seria o formulario do Elementor encaixado no
  * cartao; aqui ele e proprio e envia para a rota do lead.
  *
- * `confirmacao` e o bloco "Recebemos seu contato" do HTML do pacote, passado
- * pronto pelo servidor. Os cliques dentro dele (WhatsApp e "ver o formulario
- * de novo") sao tratados aqui por delegacao. `linkWhatsApp` e o link do botao
- * dessa confirmacao, reaproveitado na mensagem de falha.
+ * `confirmacao` e o bloco "Recebemos seu contato" do HTML (conteudo/), passado
+ * pronto pelo servidor. O clique em "ver o formulario de novo" e tratado aqui
+ * por delegacao. A confirmacao nao tem WhatsApp de proposito: o card ja foi
+ * criado no Kommo, e um segundo contato pelo WhatsApp duplicaria o lead.
+ * `linkWhatsApp` so aparece se o envio falhar, para o lead nao se perder.
  */
 export default function Formulario({
   confirmacao,
@@ -53,22 +51,9 @@ export default function Formulario({
   const [estado, setEstado] = useState<Estado>("form");
   const [erros, setErros] = useState<ErrosDoLead>({});
   const okRef = useRef<HTMLDivElement>(null);
-  const interesse = useRef(INTERESSE_PADRAO);
 
   useEffect(() => {
     guardarRastreio();
-  }, []);
-
-  // Os botoes da pagina que levam ao formulario dizem o que a pessoa quer
-  // (data-interesse no HTML). O ultimo clicado vai junto com o lead.
-  useEffect(() => {
-    function aoClicar(e: globalThis.MouseEvent) {
-      const alvo = e.target instanceof Element ? e.target : null;
-      const botao = alvo?.closest<HTMLElement>("a[data-interesse]");
-      if (botao?.dataset.interesse) interesse.current = botao.dataset.interesse;
-    }
-    document.addEventListener("click", aoClicar);
-    return () => document.removeEventListener("click", aoClicar);
   }, []);
 
   useEffect(() => {
@@ -90,7 +75,6 @@ export default function Formulario({
       whatsapp: String(dados.get("whatsapp") ?? "").trim(),
       idade: String(dados.get("idade") ?? ""),
       quem_indicou: String(dados.get("indicou") ?? ""),
-      interesse: interesse.current,
       empresa: String(dados.get("empresa") ?? ""),
       rastreio: lerRastreio(),
     };
@@ -130,7 +114,6 @@ export default function Formulario({
 
   function cliqueNaConfirmacao(e: MouseEvent<HTMLDivElement>) {
     const alvo = e.target as HTMLElement;
-    if (alvo.closest('a[href*="wa.me/"]')) registrarContato(NOME_DA_PAGINA);
     if (alvo.closest("#dsp-voltar")) setEstado("form");
   }
 

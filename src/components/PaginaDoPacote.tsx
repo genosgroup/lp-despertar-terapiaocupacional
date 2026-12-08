@@ -34,8 +34,8 @@ const IMAGENS_NO_WORDPRESS = "/wp-content/uploads/2026/11/";
 // O <img> do HTML nao ganha o basePath sozinho: o caminho vai escrito inteiro.
 const IMAGENS_AQUI = `${BASE_PATH}/imagens/`;
 const FOTO_PRINCIPAL = `${IMAGENS_AQUI}${ARQUIVO_DA_FOTO_PRINCIPAL}`;
-// Se o pacote vier sem botao de WhatsApp na confirmacao, a falha usa este.
-const WHATSAPP_PADRAO = "https://wa.me/5571993996613";
+// Usado so quando o envio do formulario falha, para o lead nao se perder.
+const WHATSAPP_DA_FALHA = "https://wa.me/5571993996613";
 
 /**
  * Elemento HTML (tag, script ou style), pelo formato do no. Nao usa
@@ -99,10 +99,7 @@ export default function PaginaDoPacote() {
 
   const blocoOk = encontrar(dom, (no) => no.attribs.id === "dsp-ok");
   const confirmacao = blocoOk ? domToReact(blocoOk.children as DOMNode[], opcoes) : null;
-  const botaoWhatsApp = blocoOk
-    ? encontrar(blocoOk.children as DOMNode[], (no) => (no.attribs.href ?? "").includes("wa.me/"))
-    : null;
-  const linkWhatsApp = botaoWhatsApp?.attribs.href ?? WHATSAPP_PADRAO;
+  const linkWhatsApp = WHATSAPP_DA_FALHA;
 
   return <>{domToReact(dom, opcoes)}</>;
 }
