@@ -283,6 +283,9 @@
   .dsp-lp-membros:has(>.dsp-lp-membro:only-of-type){grid-template-columns:minmax(0,560px);justify-content:center}
 }
 
+/* Frase de abertura do topo (so a home tem): maior que os rotulos das secoes */
+.dsp-lp-topo .dsp-lp-rotulo{font-size:.92rem;letter-spacing:.08em;line-height:1.35}
+
 /* Topo no celular (12/2026): quem chega de anuncio ve titulo, foto e botao sem
    rolar; o texto de apoio vem depois do botao. No computador nada muda. */
 @media (max-width:759px){
@@ -298,11 +301,11 @@
   .dsp-lp-topo .dsp-lp-foto{order:3}
   .dsp-lp-topo__acao{order:4;margin-top:0;align-items:stretch}
   .dsp-lp-topo__acao .dsp-lp-botao{width:100%}
-  .dsp-lp-topo__texto>.dsp-lp-chips{order:5;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:-2px}
+  .dsp-lp-topo__texto>.dsp-lp-chips{order:6;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:-2px}
   .dsp-lp-topo .dsp-lp-chips li{font-size:.86rem;gap:8px}
   .dsp-lp-topo .dsp-lp-chips .dsp-lp-ic{width:26px;height:26px}
   .dsp-lp-topo .dsp-lp-chips .dsp-lp-ic img{width:14px;height:14px}
-  .dsp-lp-topo__texto>.dsp-lp-subtitulo{order:6}
+  .dsp-lp-topo__texto>.dsp-lp-subtitulo{order:5;font-size:1.3rem}
   .dsp-lp-topo__texto>.dsp-lp-lead{order:7;margin-bottom:36px}
   .dsp-lp-topo .dsp-lp-foto img{aspect-ratio:16/9}
   /* Foto em retrato com duas pessoas (TO): quadro mais alto e ondas mais finas, para nao cortar as cabecas */
