@@ -61,7 +61,7 @@
 /* Barra e topo */
 .dsp-lp-barra{position:relative;overflow:hidden;background:var(--dsp-branco);padding-block:16px 4px}
 .dsp-lp-barra .dsp-lp-miolo{display:flex;align-items:center;justify-content:space-between}
-.dsp-lp-barra__logo{width:92px}
+.dsp-lp-barra__logo{width:72px}
 .dsp-lp-barra__ramo{position:absolute;right:-26px;top:-26px;width:150px;pointer-events:none}
 .dsp-lp-topo{position:relative;background:var(--dsp-branco);padding-top:12px}
 .dsp-lp-topo__grade{display:grid;gap:30px}
@@ -285,12 +285,13 @@
 
 /* Frase de abertura do topo (so a home tem): maior que os rotulos das secoes */
 .dsp-lp-topo .dsp-lp-rotulo{font-size:.92rem;letter-spacing:.08em;line-height:1.35}
+.dsp-lp-topo .dsp-lp-rotulo::before{display:none}
 
 /* Topo no celular (12/2026): quem chega de anuncio ve titulo, foto e botao sem
    rolar; o texto de apoio vem depois do botao. No computador nada muda. */
 @media (max-width:759px){
   .dsp-lp-barra{padding-block:10px 0}
-  .dsp-lp-barra__logo{width:60px}
+  .dsp-lp-barra__logo{width:46px}
   .dsp-lp-barra__ramo{width:110px;right:-20px;top:-22px}
   .dsp-lp-topo{padding-top:4px}
   .dsp-lp-topo__grade{display:flex;flex-direction:column;gap:16px}
@@ -298,6 +299,7 @@
   .dsp-lp-topo__texto>.dsp-lp-rotulo{order:1}
   .dsp-lp-topo__texto>h1{order:2}
   .dsp-lp-topo__texto>h1:first-child{margin-top:12px}
+  .dsp-lp-topo__texto>.dsp-lp-rotulo:first-child{margin-top:10px}
   .dsp-lp-topo .dsp-lp-foto{order:3}
   .dsp-lp-topo__acao{order:4;margin-top:0;align-items:stretch}
   .dsp-lp-topo__acao .dsp-lp-botao{width:100%}
