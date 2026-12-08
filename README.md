@@ -7,6 +7,11 @@ publicada como site estático na Turbo Cloud e servida em
 - **Conteúdo:** o `terapia-ocupacional-salvador.html` do pacote aprovado
   `pacote-wordpress-despertar-v2.zip`, anexo da tarefa
   [[Despertar] Subir as 3 páginas novas do site](https://app.clickup.com/t/17tkuw63mv7).
+- **Ajustes de 12/2026:** a cliente pediu mudanças de texto e de estrutura (PDF "Ajustes no
+  site" e áudios sobre o processo de atendimento). Foram aplicados direto em `conteudo/`,
+  que passou a ser a fonte do texto: a equipe de acolhimento como primeiro contato,
+  anamnese com os pais, nota fiscal mensal, pedido médico, frequência das sessões e
+  WhatsApp. A comparação pixel a pixel abaixo vale para a versão anterior a eles.
 - **Prévia aprovada:** [Terapia Ocupacional](https://claude.ai/artifact/GCp4UkVBkoA2WC8wDx2QiY).
   A página gerada aqui foi comparada pixel a pixel com essa prévia, no celular (390 px)
   e no desktop (1280 px): sem diferença.
@@ -72,7 +77,7 @@ ou seja, para a principal. É o esperado.
 
 | Arquivo | O que é |
 | --- | --- |
-| `conteudo/pagina.html` e `conteudo/dsp-lp.css` | O HTML (o `terapia-ocupacional-salvador.html` do pacote) e o CSS, **idênticos ao aprovado**. Não edite à mão |
+| `conteudo/pagina.html` e `conteudo/dsp-lp.css` | O HTML (que veio do `terapia-ocupacional-salvador.html` do pacote) e o CSS. Desde 12/2026 os ajustes da cliente são feitos aqui. O CSS é igual nas três páginas |
 | `public/imagens/` | As 7 imagens do pacote que esta página usa, com os nomes originais |
 | `src/lib/site.ts` | Caminho, endereço e foto do topo desta página |
 | `src/lib/lead.ts` | Campos e validação do formulário. Aqui a pergunta é "Idade da criança" |
@@ -153,16 +158,15 @@ os mesmos nos três repositórios e estão explicados no
 
 ## O card da terapeuta ocupacional
 
-No pacote, o card da TO da equipe está **comentado** (bloco `CARD DA TO` em
-`conteudo/pagina.html`) até chegarem nome, foto e CREFITO, e por isso não aparece na página.
-É a única edição à mão prevista no HTML:
+O card da TO da equipe está **comentado** (bloco `CARD DA TO` em `conteudo/pagina.html`)
+até chegarem nome, foto e CREFITO, e por isso não aparece na página. Para liberar:
 
-1. Ponha a foto em `public/imagens/`, em WebP e no mesmo formato das outras da equipe
-   (retrato 4:5), por exemplo `dsp-lp-equipe-nome.webp`.
+1. Ponha a foto em `public/imagens/`, em WebP, retrato 4:5 e **sem recorte apertado** (a
+   cliente pediu o rosto inteiro, com respiro), por exemplo `dsp-lp-equipe-nome.webp`.
 2. Em `conteudo/pagina.html`, apague as linhas `<!-- CARD DA TO: ...` e `-->` em volta
    do card.
-3. Troque o `<div class="dsp-lp-pessoa__vazia">...</div>` por
-   `<img src="/wp-content/uploads/2026/11/dsp-lp-equipe-nome.webp" alt="Nome" width="..." height="...">`.
-   O caminho do WordPress é trocado sozinho pelo de `public/imagens/`, igual às outras fotos.
-4. Preencha o nome em `dsp-lp-pessoa__nome` e o número no `<small>CREFITO</small>`.
+3. No `<img>`, troque `dsp-lp-equipe-NOME.webp`, o `alt` e o `width`/`height` pelos da foto.
+   O caminho do WordPress é trocado sozinho pelo de `public/imagens/`.
+4. Troque `NOME` pelo nome e `CREFITO-7/00000-TO` pelo registro, com a barra antes do
+   número, no padrão do conselho.
 5. `npm run build` e confira a seção da equipe no celular.

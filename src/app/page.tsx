@@ -5,7 +5,7 @@ import { URL_DA_PAGINA } from "@/lib/site";
 // Title e description do LEIA-ME do pacote (tabela "Páginas, endereços e SEO").
 const TITULO = "Terapia ocupacional em Salvador para crianças · Despertar";
 const DESCRICAO =
-  "Terapia ocupacional para crianças na Pituba, Salvador. Uma primeira conversa para entender a rotina do seu filho, com calma. Particular, com recibo para reembolso.";
+  "Terapia ocupacional para crianças na Pituba, Salvador: autonomia, rotina e questões sensoriais, com escuta e calma. Particular, com nota fiscal para reembolso.";
 
 // URLs absolutas: o basePath nao entra sozinho nos metadados.
 const IMAGEM_DE_COMPARTILHAMENTO = `${URL_DA_PAGINA}og-despertar-to.jpg`;

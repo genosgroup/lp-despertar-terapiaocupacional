@@ -66,9 +66,9 @@ na pergunta de idade de `src/lib/lead.ts` e no pacote em `conteudo/`. Mudou um c
 aqui? Leve a mudança para as outras duas.
 
 O card da terapeuta ocupacional está **comentado** em `conteudo/pagina.html` (bloco
-`CARD DA TO`), como no pacote, e por isso não aparece. Quando chegarem nome, foto e
-CREFITO, essa é a única edição à mão prevista no HTML: tire o comentário, preencha e ponha a
-foto em `public/imagens/`. Passo a passo no `README.md`.
+`CARD DA TO`) e por isso não aparece. Quando chegarem nome, foto e CREFITO (com a barra
+antes do número, no padrão do conselho: `CREFITO-7/00000-TO`), tire o comentário, preencha e
+ponha a foto em `public/imagens/`. Passo a passo no `README.md`.
 
 **Publicação:** Turbo Cloud (cPanel + LiteSpeed), como **site estático** (`output: "export"`,
 sem Node e sem Cache Components, que não funciona em exportação). O envio do lead é o
@@ -78,8 +78,10 @@ barra SSH vindo do GitHub), com os scripts de `hospedagem/`, que conferem cada a
 depois do envio. **Todo push no `main` vai ao ar** (menos mudança só em `.md`). Não crie rota de servidor no Next (route handler com POST, server action):
 ela não existe no site publicado.
 
-O HTML e o CSS da página vêm do pacote aprovado e ficam em `conteudo/`, sem edição à mão.
-Para mudar texto, troque o pacote inteiro. Detalhes no `README.md`.
+O HTML e o CSS da página ficam em `conteudo/`. Vieram do pacote aprovado (v2) e, desde
+12/2026, recebem direto aqui os ajustes pedidos pela cliente: `conteudo/` é a fonte do
+texto, não o pacote. O CSS é igual nas três páginas: mexeu nele, leve para as outras duas.
+Detalhes no `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

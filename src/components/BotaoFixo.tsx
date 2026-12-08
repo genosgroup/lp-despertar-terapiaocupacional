@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 /**
- * Botao fixo do celular ("Marcar primeira conversa"). Some quando o topo ou o
+ * Botao fixo do celular ("Agendar atendimento"). Some quando o topo ou o
  * formulario estao na tela, como o script do pacote fazia. Comeca escondido
  * porque a pagina abre no topo; sem isso ele piscaria na carga.
  */

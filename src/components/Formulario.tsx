@@ -31,7 +31,7 @@ const CAMPO_DO_NAME: Record<string, Campo> = {
 type Estado = "form" | "enviando" | "ok" | "falha";
 
 /**
- * O formulario da "Primeira conversa", com a mesma marcacao da previa
+ * O formulario de agendamento ("Agende seu atendimento"), com a mesma marcacao da previa
  * aprovada. No WordPress ele seria o formulario do Elementor encaixado no
  * cartao; aqui ele e proprio e envia para a rota do lead.
  *
@@ -204,7 +204,7 @@ export default function Formulario({
           </p>
         ) : null}
         <button className="dsp-lp-botao" type="submit" disabled={estado === "enviando"}>
-          {estado === "enviando" ? "Enviando..." : "Quero marcar a primeira conversa"}
+          {estado === "enviando" ? "Enviando..." : "Quero agendar o atendimento"}
         </button>
       </form>
       <div
