@@ -130,7 +130,7 @@
 .dsp-lp-pessoa__chip .dsp-lp-ic img{width:17px;height:17px}
 .dsp-lp-pessoa__chip span{display:flex;flex-direction:column;font-size:.88rem;line-height:1.25;font-weight:700;min-width:0}
 .dsp-lp-pessoa__chip small{font-weight:400;color:var(--dsp-texto-suave);font-size:.8rem}
-.dsp-lp-nota-equipe{margin-top:34px;text-align:center;margin-inline:auto;font-size:1.04rem}
+.dsp-lp .dsp-lp-nota-equipe{margin-top:34px;text-align:center;margin-inline:auto;font-size:1.04rem}
 
 /* Avaliações */
 .dsp-lp-selo{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:600}
@@ -261,7 +261,7 @@
 .dsp-lp-time__pessoas{display:grid;gap:12px;padding:2px 16px 18px}
 .dsp-lp-membros{display:grid;gap:14px;max-width:880px;width:100%;margin-inline:auto}
 .dsp-lp-membro{display:flex;gap:16px;align-items:center;background:var(--dsp-branco-puro);border:1px solid var(--dsp-linha);border-radius:16px;padding:12px}
-.dsp-lp-membro img{width:112px;height:auto;flex:none;border-radius:999px 999px 12px 12px;background:var(--dsp-rosa-claro)}
+.dsp-lp-membro img{width:150px;height:auto;flex:none;border-radius:999px 999px 12px 12px;background:var(--dsp-rosa-claro)}
 .dsp-lp-membro>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .dsp-lp-membro__nome{font:500 1.35rem/1.15 var(--dsp-f-titulo);color:var(--dsp-petroleo)}
 .dsp-lp-membro__cargo{font-weight:700;font-size:.95rem;line-height:1.35}
@@ -277,7 +277,8 @@
 .dsp-lp-parceria__passos li::before{content:counter(passo);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--dsp-verde-claro);color:var(--dsp-petroleo);font:700 .82rem/24px var(--dsp-f-texto);text-align:center}
 @media (min-width:760px){
   .dsp-lp-time__pessoas,.dsp-lp-membros{grid-template-columns:1fr 1fr}
-  .dsp-lp-membro img{width:128px}
+  .dsp-lp-membro img{width:210px}
+  .dsp-lp-membro{gap:22px;padding:14px}
   .dsp-lp-valores{grid-template-columns:1fr 1fr;gap:22px 40px}
-  .dsp-lp-membros:has(>.dsp-lp-membro:only-of-type){grid-template-columns:minmax(0,440px);justify-content:center}
+  .dsp-lp-membros:has(>.dsp-lp-membro:only-of-type){grid-template-columns:minmax(0,560px);justify-content:center}
 }

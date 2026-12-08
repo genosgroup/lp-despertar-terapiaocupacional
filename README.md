@@ -144,8 +144,9 @@ os mesmos nos três repositórios e estão explicados no
 - [x] **Automação do n8n:** webhook no fluxo "[Rastreamento] Rastreamento Google | LP |
       Kommo", testado em 10/11 (com e sem UTM). No Kommo, "Idade da criança" foi criado e
       "Quem indicou?" já existia. Falta proteger o webhook (Header Auth + `.despertar-lp.php`).
-- [ ] **Troca de 16/11:** o grupo T.O da /lp1 (`utm_content=203827881070`) redireciona
-      para cá mantendo a query string (tabela no LEIA-ME do pacote).
+- [x] **Fim da /lp1:** o grupo T.O da /lp1 (`utm_content=203827881070`) redireciona
+      para cá mantendo a query string (no `.htaccess` da raiz, publicado pela principal,
+      desde 12/2026).
 - [ ] **Card da terapeuta ocupacional:** liberar quando a Mayara mandar nome, foto e
       CREFITO (passo a passo abaixo).
 - [ ] **Parte 4 do [checklist](https://github.com/genosgroup/padroes/blob/main/checklist-lp.md):**
