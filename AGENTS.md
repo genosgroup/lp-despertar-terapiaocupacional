@@ -49,7 +49,7 @@ Os IDs ficam todos em `src/lib/medicao.ts`. Vazio = desligado.
 | --- | --- | --- |
 | Pixel da Meta | `984879360375130` | "Pixel - Despertar", conta CA - Despertar Oficial |
 | Google Ads | `AW-16923338982` | conversões com rótulo próprio para Lead e para Contato |
-| GA4 | ainda não existe | a Despertar não tem GA4; preencher quando a propriedade for criada |
+| GA4 | `G-8BNMPSNNYT` | propriedade "Despertar", **combinada com a tag do Google Ads**: não tem tag própria (o `gtag.js?id=G-…` dá 404). `GA_VIA_ADS = true` faz o GA4 vir pela tag do Ads, com o `content_group` no config dela |
 | Clarity | `qy00gm1j1s` | herdado do GTM do site antigo |
 
 O site antigo (WordPress) media tudo pelo `GTM-MDXF8NKB`. Esta base não usa GTM: as tags e

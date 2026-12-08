@@ -4,6 +4,7 @@ import {
   CLARITY_ID,
   CONTENT_GROUP,
   GA_ID,
+  GA_VIA_ADS,
   META_PIXEL_ID,
 } from "@/lib/medicao";
 
@@ -15,15 +16,20 @@ import {
  * usa os IDs da Despertar (ver AGENTS.md). Cada tag so carrega se o ID dela
  * estiver preenchido.
  *
- * O gtag.js carrega uma vez so e serve ao GA4 e ao Google Ads. Enquanto o GA4
- * nao existir, ele carrega pelo ID do Google Ads.
+ * O gtag.js carrega uma vez so e serve ao GA4 e ao Google Ads. Quando o GA4
+ * esta combinado com a tag do Ads (GA_VIA_ADS), ele vem junto com o Ads e nao e
+ * carregado nem configurado a parte: o content_group vai no config do Ads, que
+ * o repassa ao page_view do GA4. Testado em 12/2026: um page_view so, com o
+ * grupo; um "set" nao chegava ao GA4, e carregar o G- a parte da 404.
  */
-const GTAG_LOADER_ID = GA_ID || ADS_ID;
+const GA_PROPRIO = GA_ID && !GA_VIA_ADS;
+const GTAG_LOADER_ID = (GA_PROPRIO ? GA_ID : "") || ADS_ID;
 
 export default function Tracking() {
+  const grupo = `{content_group: "${CONTENT_GROUP}"}`;
   const configs = [
-    GA_ID ? `gtag("config", "${GA_ID}", {content_group: "${CONTENT_GROUP}"});` : "",
-    ADS_ID ? `gtag("config", "${ADS_ID}");` : "",
+    GA_PROPRIO ? `gtag("config", "${GA_ID}", ${grupo});` : "",
+    ADS_ID ? `gtag("config", "${ADS_ID}"${GA_ID && GA_VIA_ADS ? `, ${grupo}` : ""});` : "",
   ].join("\n");
 
   return (

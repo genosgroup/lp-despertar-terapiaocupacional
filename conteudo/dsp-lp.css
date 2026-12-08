@@ -294,12 +294,17 @@
   .dsp-lp-topo__texto{display:contents}
   .dsp-lp-topo__texto>.dsp-lp-rotulo{order:1}
   .dsp-lp-topo__texto>h1{order:2}
+  .dsp-lp-topo__texto>h1:first-child{margin-top:12px}
   .dsp-lp-topo .dsp-lp-foto{order:3}
   .dsp-lp-topo__acao{order:4;margin-top:0;align-items:stretch}
   .dsp-lp-topo__acao .dsp-lp-botao{width:100%}
-  .dsp-lp-topo__texto>.dsp-lp-subtitulo{order:5}
-  .dsp-lp-topo__texto>.dsp-lp-lead{order:6}
-  .dsp-lp-topo__texto>.dsp-lp-chips{order:7;margin-bottom:36px}
+  .dsp-lp-topo__texto>.dsp-lp-chips{order:5;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:-2px}
+  .dsp-lp-topo .dsp-lp-chips li{font-size:.86rem;gap:8px}
+  .dsp-lp-topo .dsp-lp-chips .dsp-lp-ic{width:26px;height:26px}
+  .dsp-lp-topo .dsp-lp-chips .dsp-lp-ic img{width:14px;height:14px}
+  .dsp-lp-topo__texto>.dsp-lp-subtitulo{order:6}
+  .dsp-lp-topo__texto>.dsp-lp-lead{order:7;margin-bottom:36px}
   .dsp-lp-topo .dsp-lp-foto img{aspect-ratio:16/9}
   .dsp-lp-topo .dsp-lp-foto__onda{color:var(--dsp-branco)}
+  .dsp-lp-topo .dsp-lp-foto::before{content:"";position:absolute;left:0;right:0;top:-1px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 26C200 54 420 52 640 30S1020 2 1200 34V0H0Z' fill='%23FFFBFA'/%3E%3Cpath d='M0 26C200 54 420 52 640 30S1020 2 1200 34' fill='none' stroke='%230DB7B1' stroke-width='4'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;z-index:1;pointer-events:none}
 }
