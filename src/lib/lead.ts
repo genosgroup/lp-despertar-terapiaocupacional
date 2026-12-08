@@ -51,6 +51,12 @@ export type LeadEnviado = {
   /** Resposta da PERGUNTA_IDADE. */
   idade: string;
   quem_indicou: string;
+  /**
+   * Qual botao trouxe a pessoa ao formulario ("Agendar atendimento" ou
+   * "Conhecer melhor os servicos"). Vai para a nota do card no Kommo, para a
+   * equipe de acolhimento saber como comecar a conversa.
+   */
+  interesse?: string;
   /** Campo-isca: gente nao preenche, robo preenche. */
   empresa?: string;
   rastreio?: Rastreio;

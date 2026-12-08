@@ -30,6 +30,9 @@ const CAMPO_DO_NAME: Record<string, Campo> = {
 
 type Estado = "form" | "enviando" | "ok" | "falha";
 
+/** O que vai na nota do card quando a pessoa chega ao formulario sem clicar num botao com data-interesse. */
+const INTERESSE_PADRAO = "Agendar atendimento";
+
 /**
  * O formulario de agendamento ("Agende seu atendimento"), com a mesma marcacao da previa
  * aprovada. No WordPress ele seria o formulario do Elementor encaixado no
@@ -50,9 +53,22 @@ export default function Formulario({
   const [estado, setEstado] = useState<Estado>("form");
   const [erros, setErros] = useState<ErrosDoLead>({});
   const okRef = useRef<HTMLDivElement>(null);
+  const interesse = useRef(INTERESSE_PADRAO);
 
   useEffect(() => {
     guardarRastreio();
+  }, []);
+
+  // Os botoes da pagina que levam ao formulario dizem o que a pessoa quer
+  // (data-interesse no HTML). O ultimo clicado vai junto com o lead.
+  useEffect(() => {
+    function aoClicar(e: globalThis.MouseEvent) {
+      const alvo = e.target instanceof Element ? e.target : null;
+      const botao = alvo?.closest<HTMLElement>("a[data-interesse]");
+      if (botao?.dataset.interesse) interesse.current = botao.dataset.interesse;
+    }
+    document.addEventListener("click", aoClicar);
+    return () => document.removeEventListener("click", aoClicar);
   }, []);
 
   useEffect(() => {
@@ -74,6 +90,7 @@ export default function Formulario({
       whatsapp: String(dados.get("whatsapp") ?? "").trim(),
       idade: String(dados.get("idade") ?? ""),
       quem_indicou: String(dados.get("indicou") ?? ""),
+      interesse: interesse.current,
       empresa: String(dados.get("empresa") ?? ""),
       rastreio: lerRastreio(),
     };

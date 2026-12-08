@@ -9,7 +9,6 @@ import {
 import htmlDoPacote from "../../conteudo/pagina.html";
 import { BASE_PATH, FOTO_PRINCIPAL as ARQUIVO_DA_FOTO_PRINCIPAL } from "@/lib/site";
 import BotaoFixo from "./BotaoFixo";
-import ContatoNoWhatsApp from "./ContatoNoWhatsApp";
 import Formulario from "./Formulario";
 
 /**
@@ -24,8 +23,6 @@ import Formulario from "./Formulario";
  *   e no formulario;
  * - os <link> das fontes e o <script> do fim saem (fontes no layout,
  *   comportamento nos componentes);
- * - o clique nos botoes de WhatsApp fora do formulario conta como contato
- *   (<ContatoNoWhatsApp>);
  * - as imagens apontam para /imagens/ em vez da biblioteca de midia do
  *   WordPress, e as que estao fora da primeira dobra carregam sob demanda.
  *
@@ -107,10 +104,5 @@ export default function PaginaDoPacote() {
     : null;
   const linkWhatsApp = botaoWhatsApp?.attribs.href ?? WHATSAPP_PADRAO;
 
-  return (
-    <>
-      {domToReact(dom, opcoes)}
-      <ContatoNoWhatsApp />
-    </>
-  );
+  return <>{domToReact(dom, opcoes)}</>;
 }

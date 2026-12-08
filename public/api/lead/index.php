@@ -65,6 +65,11 @@ $nome = texto($corpo['nome'] ?? '', 120);
 $whatsapp = preg_replace('/\D/', '', texto($corpo['whatsapp'] ?? '', 40));
 $idade = texto($corpo['idade'] ?? '', 60);
 $quemIndicou = texto($corpo['quem_indicou'] ?? '', 80);
+// Qual botao trouxe a pessoa ao formulario (vai para a nota do card).
+$interesse = texto($corpo['interesse'] ?? '', 60);
+if (!in_array($interesse, ['Agendar atendimento', 'Conhecer melhor os serviços'], true)) {
+    $interesse = 'Agendar atendimento';
+}
 
 // A validacao completa (com as opcoes de cada pergunta) e feita no formulario;
 // aqui so se barra o que nao pode virar card.
@@ -90,6 +95,7 @@ $payload = [
     'whatsapp' => '55' . $local,
     'idade' => $idade, // campo "Idade da criança" no Kommo, nas tres paginas
     'quem_indicou' => $quemIndicou,
+    'interesse' => $interesse,
 ];
 foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'] as $p) {
     $payload[$p] = texto($rastreio[$p] ?? '', 300);
