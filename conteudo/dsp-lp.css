@@ -282,3 +282,24 @@
   .dsp-lp-valores{grid-template-columns:1fr 1fr;gap:22px 40px}
   .dsp-lp-membros:has(>.dsp-lp-membro:only-of-type){grid-template-columns:minmax(0,560px);justify-content:center}
 }
+
+/* Topo no celular (12/2026): quem chega de anuncio ve titulo, foto e botao sem
+   rolar; o texto de apoio vem depois do botao. No computador nada muda. */
+@media (max-width:759px){
+  .dsp-lp-barra{padding-block:10px 0}
+  .dsp-lp-barra__logo{width:60px}
+  .dsp-lp-barra__ramo{width:110px;right:-20px;top:-22px}
+  .dsp-lp-topo{padding-top:4px}
+  .dsp-lp-topo__grade{display:flex;flex-direction:column;gap:16px}
+  .dsp-lp-topo__texto{display:contents}
+  .dsp-lp-topo__texto>.dsp-lp-rotulo{order:1}
+  .dsp-lp-topo__texto>h1{order:2}
+  .dsp-lp-topo .dsp-lp-foto{order:3}
+  .dsp-lp-topo__acao{order:4;margin-top:0;align-items:stretch}
+  .dsp-lp-topo__acao .dsp-lp-botao{width:100%}
+  .dsp-lp-topo__texto>.dsp-lp-subtitulo{order:5}
+  .dsp-lp-topo__texto>.dsp-lp-lead{order:6}
+  .dsp-lp-topo__texto>.dsp-lp-chips{order:7;margin-bottom:36px}
+  .dsp-lp-topo .dsp-lp-foto img{aspect-ratio:16/9}
+  .dsp-lp-topo .dsp-lp-foto__onda{color:var(--dsp-branco)}
+}
