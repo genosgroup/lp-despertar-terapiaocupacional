@@ -8,8 +8,10 @@
  *   conversa em casa e volta dias depois pela home, sem a query string: sem
  *   isso, o lead chegaria como "Fonte nao identificada" e o clique pago se
  *   perderia. As tres paginas estao no mesmo dominio e dividem esse storage.
- * - Chegada sem parametro (organica) fica so no sessionStorage, para a
- *   primeira pagina da visita valer ate o envio, sem virar origem velha.
+ * - Toda chegada tambem fica no sessionStorage (a de anuncio com a hora do
+ *   clique), para a primeira pagina da visita valer ate o envio. Chegada
+ *   organica fica so ali, sem virar origem velha. E ele que segura o clique
+ *   quando o localStorage esta bloqueado.
  *
  * Vale o ultimo clique com parametro, o mesmo criterio do n8n ("clique pago:
  * vale o ultimo"). Visita sem parametro nao apaga o clique guardado.
@@ -25,6 +27,7 @@ const VALIDADE_MS = 90 * 24 * 60 * 60 * 1000;
 const OUTRA_VISITA_MS = 30 * 60 * 1000;
 
 type Clique = Rastreio & { clique_em: number };
+type Visita = Rastreio & { clique_em?: number };
 
 function lerDaUrl(): Rastreio {
   const rastreio: Rastreio = {};
@@ -67,21 +70,30 @@ function dataDeBrasilia(ms: number) {
   return new Date(ms - 3 * 60 * 60 * 1000).toISOString().slice(0, 19) + "-03:00";
 }
 
+/** Tira a hora interna e, se o clique foi em outra visita, poe a data dele. */
+function paraEnvio({ clique_em, ...rastreio }: Visita): Rastreio {
+  if (typeof clique_em === "number" && Date.now() - clique_em > OUTRA_VISITA_MS) {
+    rastreio.data_do_clique = dataDeBrasilia(clique_em);
+  }
+  return rastreio;
+}
+
 /** Chamar uma vez ao carregar a pagina. */
 export function guardarRastreio() {
   const atual = lerDaUrl();
-  if (temOrigem(atual)) {
+  const anuncio = temOrigem(atual);
+  const visita: Visita = anuncio ? { ...atual, clique_em: Date.now() } : atual;
+  if (anuncio) {
     try {
-      const clique: Clique = { ...atual, clique_em: Date.now() };
-      localStorage.setItem(CHAVE, JSON.stringify(clique));
+      localStorage.setItem(CHAVE, JSON.stringify(visita));
     } catch {
       // storage bloqueado: o sessionStorage abaixo segura a visita
     }
   }
   try {
     // Chegada nova com parametro substitui; sem parametro, mantem a primeira pagina da visita.
-    if (temOrigem(atual) || !sessionStorage.getItem(CHAVE)) {
-      sessionStorage.setItem(CHAVE, JSON.stringify(atual));
+    if (anuncio || !sessionStorage.getItem(CHAVE)) {
+      sessionStorage.setItem(CHAVE, JSON.stringify(visita));
     }
   } catch {
     // storage bloqueado: lerRastreio() cai na URL atual
@@ -90,14 +102,10 @@ export function guardarRastreio() {
 
 export function lerRastreio(): Rastreio {
   const clique = cliqueGuardado();
-  if (clique) {
-    const { clique_em, ...rastreio } = clique;
-    if (Date.now() - clique_em > OUTRA_VISITA_MS) rastreio.data_do_clique = dataDeBrasilia(clique_em);
-    return rastreio;
-  }
+  if (clique) return paraEnvio(clique);
   try {
     const salvo = sessionStorage.getItem(CHAVE);
-    if (salvo) return JSON.parse(salvo) as Rastreio;
+    if (salvo) return paraEnvio(JSON.parse(salvo) as Visita);
   } catch {
     // storage bloqueado ou corrompido
   }

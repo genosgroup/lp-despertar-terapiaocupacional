@@ -91,9 +91,11 @@ export function validarLead(lead: Partial<LeadEnviado>): ErrosDoLead {
     erros.idade = PERGUNTA_IDADE.erro;
   }
 
-  const indicou = lead.quem_indicou ?? "";
-  if (indicou && !(OPCOES_QUEM_INDICOU as readonly string[]).includes(indicou)) {
-    erros.quem_indicou = "Escolha uma das opções.";
+  // Obrigatoria, como a idade: e o que mostra o encaminhamento (escola, pediatra),
+  // o angulo mais barato da conta. O PHP NAO exige (pagina antiga aberta no
+  // navegador mandaria sem ela, e lead nao pode ser recusado por isso).
+  if (!(OPCOES_QUEM_INDICOU as readonly string[]).includes(lead.quem_indicou ?? "")) {
+    erros.quem_indicou = "Conte se alguém indicou a Despertar.";
   }
   return erros;
 }

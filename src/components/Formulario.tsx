@@ -87,6 +87,15 @@ export default function Formulario({
       return;
     }
 
+    // Campo-isca preenchido = robo: mostra a confirmacao, mas nao envia nem conta
+    // conversao (o PHP tambem descarta). Lead de robo contado como conversao
+    // ensinaria o Google Ads e a Meta a buscar mais robo.
+    if (lead.empresa) {
+      form.reset();
+      setEstado("ok");
+      return;
+    }
+
     setEstado("enviando");
     try {
       const resposta = await fetch(ROTA_DO_LEAD, {
@@ -174,9 +183,7 @@ export default function Formulario({
           {erroDe("idade")}
         </div>
         <div className="dsp-lp-campo">
-          <label htmlFor="dsp-indicou">
-            Alguém indicou a Despertar? <small>(opcional)</small>
-          </label>
+          <label htmlFor="dsp-indicou">Alguém indicou a Despertar?</label>
           <select id="dsp-indicou" name="indicou" defaultValue="" {...ariaDe("quem_indicou")}>
             <option value="">Escolha</option>
             {OPCOES_QUEM_INDICOU.map((o) => (
