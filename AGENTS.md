@@ -78,6 +78,11 @@ barra SSH vindo do GitHub), com os scripts de `hospedagem/`, que conferem cada a
 depois do envio. **Todo push no `main` vai ao ar** (menos mudança só em `.md`). Não crie rota de servidor no Next (route handler com POST, server action):
 ela não existe no site publicado.
 
+**Âncoras dos sitelinks do Google Ads:** `#conversar`, `#como-funciona`, `#avaliacoes`,
+`#pagamento`, `#encaminhamento` e `#historia` existem nas três páginas (as que não têm a
+seção própria têm um `<span>` marcado "âncora de sitelink"). Os sitelinks apontam para elas:
+não mude nem remova esses ids.
+
 O HTML e o CSS da página ficam em `conteudo/`. Vieram do pacote aprovado (v2) e, desde
 12/2026, recebem direto aqui os ajustes pedidos pela cliente: `conteudo/` é a fonte do
 texto, não o pacote. O CSS é igual nas três páginas: mexeu nele, leve para as outras duas.

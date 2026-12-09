@@ -1,16 +1,30 @@
 /**
- * Guarda a origem da visita (UTMs, gclid, fbclid, referrer e URL de chegada)
- * para mandar junto com o lead.
+ * Guarda a origem da visita (UTMs, gclid/gbraid/wbraid, fbclid, referrer e URL
+ * de chegada) para mandar junto com o lead.
  *
- * Fica no sessionStorage porque a pessoa pode chegar com UTM, ir para a
- * pagina de fono ou TO e voltar sem a query string: sem guardar, o lead
- * chegaria sem origem. Vale a primeira chegada da sessao. Tudo em try/catch:
- * aba anonima e bloqueador podem negar o storage, e o formulario tem que
- * funcionar igual.
+ * Duas memorias:
+ * - Clique com parametro de rastreio (anuncio) fica no localStorage por 90
+ *   dias, a mesma janela de clique do Google Ads. A mae clica no anuncio,
+ *   conversa em casa e volta dias depois pela home, sem a query string: sem
+ *   isso, o lead chegaria como "Fonte nao identificada" e o clique pago se
+ *   perderia. As tres paginas estao no mesmo dominio e dividem esse storage.
+ * - Chegada sem parametro (organica) fica so no sessionStorage, para a
+ *   primeira pagina da visita valer ate o envio, sem virar origem velha.
+ *
+ * Vale o ultimo clique com parametro, o mesmo criterio do n8n ("clique pago:
+ * vale o ultimo"). Visita sem parametro nao apaga o clique guardado.
+ *
+ * Tudo em try/catch: aba anonima e bloqueador podem negar o storage, e o
+ * formulario tem que funcionar igual (cai na URL atual).
  */
 import { PARAMETROS_DE_RASTREIO, type Rastreio } from "@/lib/lead";
 
 const CHAVE = "dsp-rastreio";
+const VALIDADE_MS = 90 * 24 * 60 * 60 * 1000;
+/** Clique mais antigo que isso veio de outra visita: ai a data dele vai junto. */
+const OUTRA_VISITA_MS = 30 * 60 * 1000;
+
+type Clique = Rastreio & { clique_em: number };
 
 function lerDaUrl(): Rastreio {
   const rastreio: Rastreio = {};
@@ -32,13 +46,41 @@ function temOrigem(r: Rastreio) {
   return PARAMETROS_DE_RASTREIO.some((p) => r[p]);
 }
 
+/** O clique guardado, se ainda estiver dentro dos 90 dias. */
+function cliqueGuardado(): Clique | null {
+  try {
+    const salvo = localStorage.getItem(CHAVE);
+    if (!salvo) return null;
+    const clique = JSON.parse(salvo) as Clique;
+    if (typeof clique.clique_em !== "number" || Date.now() - clique.clique_em > VALIDADE_MS) {
+      localStorage.removeItem(CHAVE);
+      return null;
+    }
+    return clique;
+  } catch {
+    return null;
+  }
+}
+
+/** Data e hora de Brasilia (sem horario de verao desde 2019), com o fuso. */
+function dataDeBrasilia(ms: number) {
+  return new Date(ms - 3 * 60 * 60 * 1000).toISOString().slice(0, 19) + "-03:00";
+}
+
 /** Chamar uma vez ao carregar a pagina. */
 export function guardarRastreio() {
   const atual = lerDaUrl();
+  if (temOrigem(atual)) {
+    try {
+      const clique: Clique = { ...atual, clique_em: Date.now() };
+      localStorage.setItem(CHAVE, JSON.stringify(clique));
+    } catch {
+      // storage bloqueado: o sessionStorage abaixo segura a visita
+    }
+  }
   try {
-    const salvo = sessionStorage.getItem(CHAVE);
-    // Chegada nova com UTM substitui; sem UTM, mantem o que ja estava guardado.
-    if (!salvo || temOrigem(atual)) {
+    // Chegada nova com parametro substitui; sem parametro, mantem a primeira pagina da visita.
+    if (temOrigem(atual) || !sessionStorage.getItem(CHAVE)) {
       sessionStorage.setItem(CHAVE, JSON.stringify(atual));
     }
   } catch {
@@ -47,6 +89,12 @@ export function guardarRastreio() {
 }
 
 export function lerRastreio(): Rastreio {
+  const clique = cliqueGuardado();
+  if (clique) {
+    const { clique_em, ...rastreio } = clique;
+    if (Date.now() - clique_em > OUTRA_VISITA_MS) rastreio.data_do_clique = dataDeBrasilia(clique_em);
+    return rastreio;
+  }
   try {
     const salvo = sessionStorage.getItem(CHAVE);
     if (salvo) return JSON.parse(salvo) as Rastreio;

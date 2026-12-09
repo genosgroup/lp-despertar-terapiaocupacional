@@ -91,11 +91,17 @@ $payload = [
     'idade' => $idade, // campo "Idade da criança" no Kommo, nas tres paginas
     'quem_indicou' => $quemIndicou,
 ];
-foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'] as $p) {
+foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'] as $p) {
     $payload[$p] = texto($rastreio[$p] ?? '', 300);
 }
 $payload['referrer'] = texto($rastreio['referrer'] ?? '', 1000);
 $payload['pagina_de_entrada'] = texto($rastreio['pagina_de_entrada'] ?? '', 1000);
+// So quando o clique foi numa visita anterior. Vazio nao vai: o n8n poe na nota
+// do card todo campo que nao conhece, e uma linha vazia em todo lead seria ruido.
+$dataDoClique = texto($rastreio['data_do_clique'] ?? '', 40);
+if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}-03:00$/', $dataDoClique)) {
+    $payload['data_do_clique'] = $dataDoClique;
+}
 $payload['enviado_em'] = gmdate('Y-m-d\TH:i:s\Z');
 
 $destino = getenv('LEAD_WEBHOOK_URL') ?: $pagina['webhook'];

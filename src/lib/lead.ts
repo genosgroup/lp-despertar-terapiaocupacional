@@ -24,7 +24,11 @@ export const OPCOES_QUEM_INDICOU = [
   "Outro",
 ] as const;
 
-/** Parametros de rastreio lidos da URL de chegada (os mesmos campos de rastreio do Kommo). */
+/**
+ * Parametros de rastreio lidos da URL de chegada (os mesmos campos de rastreio
+ * do Kommo). gbraid e wbraid sao o que o Google manda no lugar do gclid em
+ * parte dos cliques de iPhone; o n8n grava o primeiro que vier no campo gclid.
+ */
 export const PARAMETROS_DE_RASTREIO = [
   "utm_source",
   "utm_medium",
@@ -32,6 +36,8 @@ export const PARAMETROS_DE_RASTREIO = [
   "utm_content",
   "utm_term",
   "gclid",
+  "gbraid",
+  "wbraid",
   "fbclid",
 ] as const;
 
@@ -42,6 +48,12 @@ export type Rastreio = Partial<Record<ParametroDeRastreio, string>> & {
   referrer?: string;
   /** URL completa da chegada, com a query string. */
   pagina_de_entrada?: string;
+  /**
+   * Quando o clique no anuncio foi numa visita anterior (mais de 30 min antes
+   * do envio), a data dele, em Brasilia. No mesmo acesso nao vai: o n8n ja usa
+   * a hora do envio, que e praticamente a do clique.
+   */
+  data_do_clique?: string;
 };
 
 /** O que o formulario manda para /api/lead. */
