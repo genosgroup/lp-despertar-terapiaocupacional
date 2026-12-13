@@ -171,6 +171,8 @@ ou trocar alguém:
    O caminho do WordPress no `src` é trocado sozinho pelo de `public/imagens/`.
 3. Registro no padrão do conselho: `CRFa 4.00000`, `CRP 03/00000`, `CREFITO-7/00000-TO`
    (ou `-F` na fisioterapia), com a barra antes do número.
-4. Quem aparece em mais de uma página (home, fono, TO) muda nas três.
+4. Cada página mostra só a especialidade dela: na de fono, só fonos; na de TO, só TOs; na
+   home, todos, cada um na equipe da sua especialidade. A Mayara (diretora clínica) vem
+   sempre em primeiro onde aparece. Quem aparece em mais de uma página muda em todas.
 5. Só nome, foto, cargo e registro vão para o site. A lista da clínica traz aniversário,
    telefone e e-mail: isso não entra.
