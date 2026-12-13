@@ -65,10 +65,9 @@ componentes são os mesmos, e o que muda fica em `src/lib/site.ts`, `src/lib/med
 na pergunta de idade de `src/lib/lead.ts` e no pacote em `conteudo/`. Mudou um componente
 aqui? Leve a mudança para as outras duas.
 
-O card da terapeuta ocupacional está **comentado** em `conteudo/pagina.html` (bloco
-`CARD DA TO`) e por isso não aparece. Quando chegarem nome, foto e CREFITO (com a barra
-antes do número, no padrão do conselho: `CREFITO-7/00000-TO`), tire o comentário, preencha e
-ponha a foto em `public/imagens/`. Passo a passo no `README.md`.
+A equipe de TO (Izabel Santana e This Souza) entrou em 12/2026, no lugar do card
+comentado que esperava os dados. Para incluir ou trocar alguém, veja "A equipe" no
+`README.md` (vale para as três páginas).
 
 **Publicação:** Turbo Cloud (cPanel + LiteSpeed), como **site estático** (`output: "export"`,
 sem Node e sem Cache Components, que não funciona em exportação). O envio do lead é o

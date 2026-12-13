@@ -157,17 +157,20 @@ os mesmos nos três repositórios e estão explicados no
 - [ ] **Fotos:** as do pacote são da prévia do Drive. Quando a Mayara mandar as originais,
       troque mantendo o nome e o recorte (tabela no LEIA-ME do pacote).
 
-## O card da terapeuta ocupacional
+## A equipe
 
-O card da TO da equipe está **comentado** (bloco `CARD DA TO` em `conteudo/pagina.html`)
-até chegarem nome, foto e CREFITO, e por isso não aparece na página. Para liberar:
+Os cards ficam em `conteudo/pagina.html`, na seção `#equipe` (na home, um acordeão por
+especialidade, com a contagem "N profissionais" no `<small>` de cada uma). A lista atual
+veio do documento "LISTA - PROFISSIONAIS + FOTO" da clínica, em 12/2026. Para incluir
+ou trocar alguém:
 
-1. Ponha a foto em `public/imagens/`, em WebP, retrato 4:5 e **sem recorte apertado** (a
-   cliente pediu o rosto inteiro, com respiro), por exemplo `dsp-lp-equipe-nome.webp`.
-2. Em `conteudo/pagina.html`, apague as linhas `<!-- CARD DA TO: ...` e `-->` em volta
-   do card.
-3. No `<img>`, troque `dsp-lp-equipe-NOME.webp`, o `alt` e o `width`/`height` pelos da foto.
-   O caminho do WordPress é trocado sozinho pelo de `public/imagens/`.
-4. Troque `NOME` pelo nome e `CREFITO-7/00000-TO` pelo registro, com a barra antes do
-   número, no padrão do conselho.
-5. `npm run build` e confira a seção da equipe no celular.
+1. Foto em `public/imagens/dsp-lp-equipe-nome.webp`, em WebP, retrato 4:5 (420×525), com
+   o rosto inteiro e respiro: a cliente não quer recorte apertado.
+2. Copie um `<article class="dsp-lp-membro">` e troque foto, `alt`, `width`/`height`,
+   nome, cargo e registro. Sem registro, apague o `<p class="dsp-lp-membro__registro">`.
+   O caminho do WordPress no `src` é trocado sozinho pelo de `public/imagens/`.
+3. Registro no padrão do conselho: `CRFa 4.00000`, `CRP 03/00000`, `CREFITO-7/00000-TO`
+   (ou `-F` na fisioterapia), com a barra antes do número.
+4. Quem aparece em mais de uma página (home, fono, TO) muda nas três.
+5. Só nome, foto, cargo e registro vão para o site. A lista da clínica traz aniversário,
+   telefone e e-mail: isso não entra.
