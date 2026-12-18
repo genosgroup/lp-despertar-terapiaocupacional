@@ -15,8 +15,8 @@ export const PERGUNTA_IDADE = {
 } as const;
 
 /**
- * "Alguém indicou a Despertar?" é obrigatória só na home. Nas páginas de fono e
- * de TO é opcional, a pedido da cliente (12/2026). O PHP não exige em nenhuma.
+ * "Alguém indicou a Despertar?" é opcional nas três páginas, a pedido da cliente
+ * (12/2026). O PHP também não exige.
  */
 export const QUEM_INDICOU_OBRIGATORIA = false;
 
@@ -97,10 +97,9 @@ export function validarLead(lead: Partial<LeadEnviado>): ErrosDoLead {
     erros.idade = PERGUNTA_IDADE.erro;
   }
 
-  // Obrigatoria onde QUEM_INDICOU_OBRIGATORIA (a home): e o que mostra o
-  // encaminhamento (escola, pediatra), o angulo mais barato da conta. Onde e
-  // opcional, vazio passa. O PHP NAO exige (pagina antiga aberta no navegador
-  // mandaria sem ela, e lead nao pode ser recusado por isso).
+  // So e exigida se QUEM_INDICOU_OBRIGATORIA (hoje false nas tres paginas);
+  // vazio passa, e uma resposta fora das opcoes nao. O PHP NAO exige (pagina
+  // antiga aberta no navegador mandaria sem ela, e lead nao pode ser recusado).
   const indicou = lead.quem_indicou ?? "";
   if (
     (QUEM_INDICOU_OBRIGATORIA || indicou !== "") &&
