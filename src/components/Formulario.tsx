@@ -5,6 +5,7 @@ import { registrarContato, registrarLead } from "@/lib/conversao";
 import {
   OPCOES_QUEM_INDICOU,
   PERGUNTA_IDADE,
+  QUEM_INDICOU_OBRIGATORIA,
   validarLead,
   type Campo,
   type ErrosDoLead,
@@ -183,7 +184,10 @@ export default function Formulario({
           {erroDe("idade")}
         </div>
         <div className="dsp-lp-campo">
-          <label htmlFor="dsp-indicou">Alguém indicou a Despertar?</label>
+          <label htmlFor="dsp-indicou">
+            Alguém indicou a Despertar?{" "}
+            {QUEM_INDICOU_OBRIGATORIA ? null : <small>(opcional)</small>}
+          </label>
           <select id="dsp-indicou" name="indicou" defaultValue="" {...ariaDe("quem_indicou")}>
             <option value="">Escolha</option>
             {OPCOES_QUEM_INDICOU.map((o) => (
